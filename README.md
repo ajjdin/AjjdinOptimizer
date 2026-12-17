@@ -12,14 +12,6 @@ Treba **.NET 8 Desktop Runtime** (ako ga nemaš, Windows sam ponudi link za skid
 
 ## Brzi start
 
-### Opcija A – Visual Studio 2026 / 2022
-1. Otvori `AjdinOptimizer.sln`.
-2. `AjdinOptimizer.App` je startup projekat (ako nije: desni klik → *Set as Startup Project*).
-3. **Build → Build Solution** (Release). Prvi build skida SharpDX NuGet pakete za CodeWalker.Core.
-4. F5.
-
-### Opcija B – jedan klik
-Pokreni `build.bat`. Uradiće build, publish u `dist\AjdinOptimizer\`, skinuće `texconv.exe` i pokrenuće self-test.
 
 ### Self-test (preporučeno nakon svakog builda)
 `run_selftest.bat` ili u aplikaciji *O programu → Pokreni self-test*.
