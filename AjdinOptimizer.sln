@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AjdinOptimizer.App", "src\AjdinOptimizer.App\AjdinOptimizer.App.csproj", "{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AjdinOptimizer.Core", "src\AjdinOptimizer.Core\AjdinOptimizer.Core.csproj", "{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AjdinOptimizer.Cli", "src\AjdinOptimizer.Cli\AjdinOptimizer.Cli.csproj", "{DBD124E0-0EE0-4B8B-A118-47FC01B52583}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeWalker.Core", "external\CodeWalker.Core\CodeWalker.Core.csproj", "{6C33DF31-1045-4ABC-9A67-87D38605D36C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{17C2DEBD-7F70-4CD6-8524-11C52572DA5B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "external", "external", "{8C0537F8-B82E-4C57-8C33-94CC9DE25BB7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8B271B7D-A685-4CD1-9027-2265C60AF451}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+		build.bat = build.bat
+		get_texconv.bat = get_texconv.bat
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBD124E0-0EE0-4B8B-A118-47FC01B52583}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBD124E0-0EE0-4B8B-A118-47FC01B52583}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBD124E0-0EE0-4B8B-A118-47FC01B52583}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBD124E0-0EE0-4B8B-A118-47FC01B52583}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C33DF31-1045-4ABC-9A67-87D38605D36C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C33DF31-1045-4ABC-9A67-87D38605D36C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C33DF31-1045-4ABC-9A67-87D38605D36C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C33DF31-1045-4ABC-9A67-87D38605D36C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D296C2F6-1CBC-4D7F-8AFB-C01A0B13BC08} = {17C2DEBD-7F70-4CD6-8524-11C52572DA5B}
+		{55771E3F-90DF-4210-B2AB-BC6B5E9B51B7} = {17C2DEBD-7F70-4CD6-8524-11C52572DA5B}
+		{DBD124E0-0EE0-4B8B-A118-47FC01B52583} = {17C2DEBD-7F70-4CD6-8524-11C52572DA5B}
+		{6C33DF31-1045-4ABC-9A67-87D38605D36C} = {8C0537F8-B82E-4C57-8C33-94CC9DE25BB7}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4E7EB317-01FC-492C-9D1C-E149E1FEA2E2}
+	EndGlobalSection
+EndGlobal

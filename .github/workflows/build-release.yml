@@ -1,0 +1,83 @@
+name: Build i Release
+
+# - svaki push / pull request: build + self-test (vidiš da li je sve OK)
+# - kad na GitHubu objaviš novi Release: isto + gotov AjdinOptimizer zip se sam zakači na taj Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Preuzmi kod
+        uses: actions/checkout@v4
+
+      - name: .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Verzija
+        shell: pwsh
+        run: |
+          $v = "1.0.0"
+          if ("${{ github.event_name }}" -eq "release") {
+            $t = "${{ github.event.release.tag_name }}".TrimStart('v', 'V')
+            if ($t -match '^\d+(\.\d+){0,3}$') { $v = $t }
+          }
+          "AJDIN_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Verzija: $v"
+
+      - name: Skini texconv.exe (Microsoft DirectXTex)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force tools | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/microsoft/DirectXTex/releases/latest/download/texconv.exe" -OutFile "tools/texconv.exe"
+
+      - name: Build
+        run: dotnet build AjdinOptimizer.sln -c Release -p:Version=${{ env.AJDIN_VERSION }}
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          dotnet publish src/AjdinOptimizer.App/AjdinOptimizer.App.csproj -c Release -o dist/AjdinOptimizer -p:Version=$env:AJDIN_VERSION
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          dotnet publish src/AjdinOptimizer.Cli/AjdinOptimizer.Cli.csproj -c Release -o dist/AjdinOptimizer -p:Version=$env:AJDIN_VERSION
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Self-test
+        shell: pwsh
+        run: |
+          & dist/AjdinOptimizer/ajdinopt.exe selftest "$env:RUNNER_TEMP/ajdin_selftest"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Spakuj zip
+        shell: pwsh
+        run: |
+          Copy-Item README.md dist/AjdinOptimizer/
+          Copy-Item THIRD_PARTY_NOTICES.md dist/AjdinOptimizer/
+          Copy-Item LICENSE dist/AjdinOptimizer/LICENSE.txt
+          Compress-Archive -Path dist/AjdinOptimizer/* -DestinationPath "AjdinOptimizer-v$env:AJDIN_VERSION-win-x64.zip" -Force
+
+      - name: Sačuvaj zip (Actions -> Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AjdinOptimizer-win-x64
+          path: AjdinOptimizer-v*-win-x64.zip
+
+      - name: Zakači zip na Release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" "AjdinOptimizer-v$env:AJDIN_VERSION-win-x64.zip" --clobber

@@ -1,0 +1,425 @@
+<Window x:Class="AjdinOptimizer.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajdin GTA Optimizer" Width="1280" Height="820" MinWidth="1050" MinHeight="680"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen" AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <Border Grid.Column="0" Background="{StaticResource SideBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="24,26,20,26">
+                    <TextBlock Text="AJDIN" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="GTA OPTIMIZER" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,-2,0,0" />
+                    <TextBlock Text="FiveM · YTD · YDR · YDD · YFT · YMAP · YTYP" Style="{StaticResource Muted}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="24,0,20,20">
+                    <TextBlock x:Name="TexconvStatus" Style="{StaticResource Muted}" TextWrapping="Wrap" />
+                    <TextBlock Text="v1.0 · by Ajdin Hodžić" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                </StackPanel>
+                <StackPanel>
+                    <RadioButton x:Name="NavOptimize" Style="{StaticResource NavButton}" GroupName="nav" IsChecked="True" Checked="Nav_Checked" Content="⚡  Optimizacija" />
+                    <RadioButton x:Name="NavSettings" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Content="⚙  Postavke" />
+                    <RadioButton x:Name="NavReport" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Content="📋  Izvještaj / greške" />
+                    <RadioButton x:Name="NavPreview" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Content="🔍  Prije / poslije" />
+                    <RadioButton x:Name="NavMap" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Content="🗺  Mapa opterećenja" />
+                    <RadioButton x:Name="NavAbout" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Content="ℹ  O programu" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===================== PAGES ===================== -->
+        <Grid Grid.Column="1" Margin="30,24,30,24">
+
+            <!-- ============ OPTIMIZE PAGE ============ -->
+            <Grid x:Name="PageOptimize">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Optimizacija asseta" Style="{StaticResource H1}" />
+                    <TextBlock Text="Prevuci folder resursa (ili cijeli resources folder) u prozor, izaberi preset i pokreni." Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,18,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Ulaz" VerticalAlignment="Center" Style="{StaticResource Muted}" />
+                        <TextBox x:Name="InputBox" Grid.Column="1" Margin="0,0,10,0" TextChanged="InputBox_TextChanged" />
+                        <Button Grid.Column="2" Content="Izaberi..." Click="BrowseInput_Click" />
+
+                        <TextBlock Grid.Row="1" Text="Izlaz" VerticalAlignment="Center" Style="{StaticResource Muted}" Margin="0,10,0,0" />
+                        <TextBox x:Name="OutputBox" Grid.Row="1" Grid.Column="1" Margin="0,10,10,0" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="Izaberi..." Margin="0,10,0,0" Click="BrowseOutput_Click" />
+
+                        <TextBlock Grid.Row="2" Text="Preset" VerticalAlignment="Center" Style="{StaticResource Muted}" Margin="0,14,0,0" />
+                        <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,14,0,0">
+                            <RadioButton x:Name="PresetSafe" Style="{StaticResource Segment}" GroupName="preset" Content="Sigurno" Checked="Preset_Checked" ToolTip="Samo teksture iznad limita, bez geometrije" />
+                            <RadioButton x:Name="PresetBalanced" Style="{StaticResource Segment}" GroupName="preset" Content="Bez gubitka ★" IsChecked="True" Checked="Preset_Checked" ToolTip="Preporučeno: maksimalna ušteda bez vidljive razlike. Svaka promjena se mjeri, a original ostaje ako bi se razlika vidjela." />
+                            <RadioButton x:Name="PresetAggressive" Style="{StaticResource Segment}" GroupName="preset" Content="Agresivno" Checked="Preset_Checked" ToolTip="1K teksture, jači LOD-ovi, budžet 8 MiB - smanjuje i teksture sa pravim detaljem" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="3" Text="Moduli" VerticalAlignment="Center" Style="{StaticResource Muted}" Margin="0,14,0,0" />
+                        <WrapPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,14,0,0">
+                            <CheckBox Content="Teksture" IsChecked="{Binding OptimizeTextures}" />
+                            <CheckBox Content="LOD / geometrija" IsChecked="{Binding OptimizeGeometry}" />
+                            <CheckBox Content="Mape / MLO" IsChecked="{Binding OptimizeMaps}" />
+                            <CheckBox Content="Lua skripte (analiza)" IsChecked="{Binding AnalyzeScripts}" />
+                            <CheckBox Content="Prepiši originale (sa backupom)" IsChecked="{Binding InPlace}" />
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="2" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="AnalyzeButton" Content="ANALIZIRAJ" Click="Analyze_Click" Margin="0,0,10,0" />
+                        <Button x:Name="OptimizeButton" Content="OPTIMIZUJ" Style="{StaticResource AccentButton}" Click="Optimize_Click" Margin="0,0,10,0" />
+                        <Button x:Name="StopButton" Content="STOP" Click="Stop_Click" IsEnabled="False" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="20,0" VerticalAlignment="Center">
+                        <ProgressBar x:Name="Progress" Minimum="0" Maximum="100" Value="0" />
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" Text="Spremno." />
+                    </StackPanel>
+                    <Button Grid.Column="2" x:Name="OpenReportButton" Content="Otvori izvještaj" Click="OpenReport_Click" IsEnabled="False" />
+                </Grid>
+
+                <UniformGrid Grid.Row="3" Columns="4" Margin="0,16,0,0">
+                    <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="FIZIČKA MEMORIJA (GPU)" Style="{StaticResource Muted}" />
+                            <TextBlock x:Name="StatPhysical" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+                            <TextBlock x:Name="StatPhysicalPct" Foreground="{StaticResource OkBrush}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="VIRTUALNA MEMORIJA" Style="{StaticResource Muted}" />
+                            <TextBlock x:Name="StatVirtual" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+                            <TextBlock x:Name="StatVirtualPct" Foreground="{StaticResource OkBrush}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="NA DISKU" Style="{StaticResource Muted}" />
+                            <TextBlock x:Name="StatDisk" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+                            <TextBlock x:Name="StatDiskPct" Foreground="{StaticResource OkBrush}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="PROBLEMI" Style="{StaticResource Muted}" />
+                            <TextBlock x:Name="StatIssues" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+                            <TextBlock x:Name="StatFiles" Style="{StaticResource Muted}" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <DockPanel Grid.Row="4" Margin="0,16,0,0">
+                    <TextBlock DockPanel.Dock="Top" Text="Log" Style="{StaticResource Muted}" Margin="0,0,0,6" />
+                    <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="12" />
+                </DockPanel>
+            </Grid>
+
+            <!-- ============ SETTINGS PAGE ============ -->
+            <ScrollViewer x:Name="PageSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,12,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="Učitaj JSON" Click="LoadConfig_Click" Margin="0,0,10,0" />
+                            <Button Content="Sačuvaj JSON" Click="SaveConfig_Click" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Postavke" Style="{StaticResource H1}" />
+                            <TextBlock Text="Promjena preseta resetuje ove vrijednosti. Sve vrijednosti se mogu sačuvati u JSON." Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock Text="Teksture" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <UniformGrid Columns="4">
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Vozila (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureVehicle, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Vozila +hi / _hi (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureVehicleHi, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Odjeća (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureClothing, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Mape / MLO (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureMap, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Propovi (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureProp, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Oružja (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxTextureWeapon, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Ne diraj ispod (px)" Style="{StaticResource Muted}" /><TextBox Text="{Binding MinTextureSize, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Budžet po assetu (MiB)" Style="{StaticResource Muted}" /><TextBox Text="{Binding PhysicalBudgetMiB, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Specular skala (0.5 = pola)" Style="{StaticResource Muted}" /><TextBox Text="{Binding SpecularScale, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                            </UniformGrid>
+                            <WrapPanel Margin="0,6,0,0">
+                                <CheckBox Content="Kompresuj A8R8G8B8 u DXT1/DXT5" IsChecked="{Binding CompressUncompressed}" />
+                                <CheckBox Content="Popravi non-power-of-two" IsChecked="{Binding FixNonPowerOfTwo}" />
+                                <CheckBox Content="Napravi mipmape gdje fale" IsChecked="{Binding GenerateMissingMips}" />
+                                <CheckBox Content="Dozvoli smanjivanje za budžet (smanjuje i pravi detalj)" IsChecked="{Binding FitMemoryBudget}" />
+                                <CheckBox Content="Smanji teksture bez detalja (lažni 4K)" IsChecked="{Binding SmartDownscale}" />
+                                <CheckBox Content="DXT5 bez alfe → DXT1 (bez gubitka)" IsChecked="{Binding LosslessTranscode}" />
+                                <CheckBox Content="Jednobojne teksture → 4x4" IsChecked="{Binding ShrinkSolidColor}" />
+                                <CheckBox Content="Normalizuj mipmape normal mapa" IsChecked="{Binding RenormalizeNormalMips}" />
+                                <CheckBox Content="Kontrola kvalitete (vrati original ako se vidi)" IsChecked="{Binding QualityGuard}" />
+                                <CheckBox Content="Koristi texconv.exe (BC7, bolji kvalitet)" IsChecked="{Binding UseTexconv}" />
+                            </WrapPanel>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="texconv.exe putanja (prazno = tools\texconv.exe)" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <TextBox Grid.Column="1" Text="{Binding TexconvPath, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Geometrija / LOD" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <UniformGrid Columns="4">
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Med LOD (udio trokuta)" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodRatioMed, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Low LOD" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodRatioLow, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="VLow LOD" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodRatioVLow, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Min. trokuta za LOD" Style="{StaticResource Muted}" /><TextBox Text="{Binding MinTrianglesForLods, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Max greška Med (0.01 = 1% dijagonale)" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodMaxErrorMed, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Max greška Low" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodMaxErrorLow, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Max greška VLow" Style="{StaticResource Muted}" /><TextBox Text="{Binding LodMaxErrorVLow, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,10"><TextBlock Text="Vozilo .yft vs _hi (udio)" Style="{StaticResource Muted}" /><TextBox Text="{Binding VehicleNonHiRatio, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                            </UniformGrid>
+                            <WrapPanel Margin="0,6,0,0">
+                                <CheckBox Content="Generiši LOD-ove" IsChecked="{Binding GenerateLods}" />
+                                <CheckBox Content="Vozila" IsChecked="{Binding GenerateLodsForVehicles}" />
+                                <CheckBox Content="Propovi" IsChecked="{Binding GenerateLodsForProps}" />
+                                <CheckBox Content="Mape / MLO" IsChecked="{Binding GenerateLodsForMaps}" />
+                                <CheckBox Content="Odjeća (eksperimentalno)" IsChecked="{Binding GenerateLodsForClothing}" />
+                                <CheckBox Content="Smanji .yft kad je isti kao _hi.yft" IsChecked="{Binding ReduceVehicleNonHi}" />
+                                <CheckBox Content="Zaključaj otvorene rubove" IsChecked="{Binding LockBorders}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Mape / MLO" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}">
+                        <WrapPanel>
+                            <CheckBox Content="Ukloni duple entitete" IsChecked="{Binding RemoveDuplicateEntities}" />
+                            <CheckBox Content="Ograniči lodDist malih objekata" IsChecked="{Binding ClampLodDistances}" />
+                            <CheckBox Content="Preračunaj streaming extents" IsChecked="{Binding RecalculateExtents}" />
+                        </WrapPanel>
+                    </Border>
+
+                    <TextBlock Text="Općenito" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <WrapPanel>
+                                <CheckBox Content="Kopiraj i nepromijenjene fajlove u izlaz" IsChecked="{Binding CopyUnchangedFiles}" />
+                                <CheckBox Content="Zadrži original ako je rezultat veći" IsChecked="{Binding KeepOriginalIfBigger}" />
+                                <CheckBox Content="Traži greške (odjeća _u/_r i noge, auta, meta)" IsChecked="{Binding ValidateAssets}" />
+                                <CheckBox Content="Napravi mapu opterećenja" IsChecked="{Binding BuildHeatMap}" />
+                            </WrapPanel>
+                            <UniformGrid Columns="4" Margin="0,10,0,0">
+                                <StackPanel Margin="0,0,12,0"><TextBlock Text="Paralelnih fajlova" Style="{StaticResource Muted}" /><TextBox Text="{Binding MaxThreads, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,0"><TextBlock Text="Upozori iznad (MiB)" Style="{StaticResource Muted}" /><TextBox Text="{Binding WarnMemoryMiB, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,0"><TextBlock Text="Vozilo max trokuta" Style="{StaticResource Muted}" /><TextBox Text="{Binding WarnVehicleTriangles, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                                <StackPanel Margin="0,0,12,0"><TextBlock Text="Odjeća max trokuta" Style="{StaticResource Muted}" /><TextBox Text="{Binding WarnClothingTriangles, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" /></StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ REPORT PAGE ============ -->
+            <Grid x:Name="PageReport" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Otvori HTML izvještaj" Click="OpenReport_Click" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="Izvještaj" Style="{StaticResource H1}" />
+                        <TextBlock x:Name="ReportSummary" Text="Pokreni analizu ili optimizaciju." Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,10">
+                    <RadioButton x:Name="FilterAll" Style="{StaticResource Segment}" GroupName="filter" Content="Sve" IsChecked="True" Checked="Filter_Checked" />
+                    <RadioButton x:Name="FilterCrit" Style="{StaticResource Segment}" GroupName="filter" Content="Kritično" Checked="Filter_Checked" />
+                    <RadioButton x:Name="FilterWarn" Style="{StaticResource Segment}" GroupName="filter" Content="Upozorenja" Checked="Filter_Checked" />
+                    <RadioButton x:Name="FilterInfo" Style="{StaticResource Segment}" GroupName="filter" Content="Info" Checked="Filter_Checked" />
+                </StackPanel>
+                <ListBox x:Name="IssueList" Grid.Row="2">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="320" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{Binding TagBackground}" CornerRadius="9" Padding="8,1" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding SeverityText}" Foreground="{Binding TagForeground}" FontSize="11" FontWeight="SemiBold" />
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="{Binding Location}" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" ToolTip="{Binding Location}" />
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+                                    <Image Source="{Binding Image}" MaxHeight="200" HorizontalAlignment="Left" Margin="0,6,0,0" Stretch="Uniform" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+
+            <!-- ============ BEFORE / AFTER PAGE ============ -->
+            <Grid x:Name="PagePreview" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Prije / poslije" Style="{StaticResource H1}" />
+                    <TextBlock x:Name="PreviewHint" Text="Pokreni optimizaciju, pa ovdje izaberi teksturu sa liste." Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Grid Grid.Row="1" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="330" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ListBox x:Name="ChangeList" SelectionChanged="ChangeList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,3">
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Grid Grid.Column="1" Margin="14,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Zoom" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                            <Slider x:Name="ZoomSlider" Minimum="0.1" Maximum="4" Value="0.25" Width="220" Margin="10,0" VerticalAlignment="Center" ValueChanged="Zoom_Changed" />
+                            <TextBlock x:Name="ZoomText" Style="{StaticResource Muted}" VerticalAlignment="Center" Width="50" />
+                            <CheckBox x:Name="DiffCheck" Content="Prikaži razliku (pojačano 6x)" Checked="Diff_Changed" Unchecked="Diff_Changed" Margin="16,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <DockPanel Margin="0,0,6,0">
+                                <TextBlock x:Name="BeforeLabel" DockPanel.Dock="Top" Text="ORIGINAL" Style="{StaticResource Muted}" Margin="0,0,0,4" TextTrimming="CharacterEllipsis" />
+                                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="#0B0D11">
+                                    <ScrollViewer x:Name="BeforeScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ScrollChanged="BeforeScroll_ScrollChanged">
+                                        <Image x:Name="BeforeImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                    </ScrollViewer>
+                                </Border>
+                            </DockPanel>
+                            <DockPanel Grid.Column="1" Margin="6,0,0,0">
+                                <TextBlock x:Name="AfterLabel" DockPanel.Dock="Top" Text="OPTIMIZOVANO" Style="{StaticResource Muted}" Margin="0,0,0,4" TextTrimming="CharacterEllipsis" />
+                                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="#0B0D11">
+                                    <ScrollViewer x:Name="AfterScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Image x:Name="AfterImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                    </ScrollViewer>
+                                </Border>
+                            </DockPanel>
+                        </Grid>
+                        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Content="Vrati ovu teksturu" Click="RevertTexture_Click" Margin="0,0,10,0" />
+                                <Button Content="Vrati cijeli fajl" Click="RevertFile_Click" />
+                            </StackPanel>
+                            <TextBlock x:Name="PreviewInfo" Style="{StaticResource Muted}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- ============ HEAT MAP PAGE ============ -->
+            <ScrollViewer x:Name="PageMap" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Mapa opterećenja" Style="{StaticResource H1}" />
+                    <TextBlock Text="Pokazuje gdje se na mapi učita najviše custom memorije (MLO, mapping, propovi, kolizije). Računa se iz fajlova, igra ne mora biti upaljena. Vanilla GTA se ne računa." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="MapSummary" Text="Pokreni analizu ili optimizaciju nad resources folderom." TextWrapping="Wrap" />
+                            <Button Content="Otvori mapu u browseru" Click="OpenHeatMap_Click" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Najteža mjesta" Style="{StaticResource H2}" />
+                    <ListBox x:Name="HotList" Height="320" />
+                    <TextBlock Text="Pozadinska slika mape (opcionalno)" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Ako imaš sliku GTA mape, upiši putanju do nje. Granice slike u GTA koordinatama (minX, minY, maxX, maxY) se mijenjaju u JSON postavkama: HeatMapImageBounds." Style="{StaticResource Muted}" TextWrapping="Wrap" />
+                            <TextBox Text="{Binding HeatMapBackground, UpdateSourceTrigger=PropertyChanged}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ ABOUT PAGE ============ -->
+            <ScrollViewer x:Name="PageAbout" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="O programu" Style="{StaticResource H1}" />
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock TextWrapping="Wrap" LineHeight="21">
+                                <Run FontWeight="SemiBold" Text="Šta radi:" />
+                                <LineBreak />
+                                <Run Text="• Teksture: program iz shadera zna šta je svaka tekstura (boja, normal, spec, paleta…). Bez gubitka: DXT5 bez alfe→DXT1, jednobojne→4x4, smanjenje samo tekstura bez detalja (lažni 4K), postojeće mipmape. Svaka nova kompresija se mjeri - ako bi se razlika vidjela, ostaje original (ili BC7 preko texconv-a). Palete, script_rt i LUT se nikad ne diraju." />
+                                <LineBreak />
+                                <Run Text="• Geometrija: QEM generator LOD-ova (Med/Low/VLow) koji čuva UV šavove, rubove i kosti; vozilo .yft se smanjuje kad je isti model kao _hi.yft." />
+                                <LineBreak />
+                                <Run Text="• Mape/MLO: duplikati entiteta, lodDist malih objekata, streaming extents, statistika soba/portala." />
+                                <LineBreak />
+                                <Run Text="• Skripte: Lua analiza (Wait(0) petlje, petlje bez Wait, spori nativi, fxmanifest)." />
+                                <LineBreak />
+                                <Run Text="• Greške: odjeća (_u/_r, _uni/_whi, .ymt propMask, gole noge na _u modelu sa slikom, slova a-z, limit 128), auta (model bez .yft, modkit ID konflikti, data_file)." />
+                                <LineBreak />
+                                <Run Text="• Mapa opterećenja: koliko memorije se učita na svakom dijelu mape i koji resurs je kriv." />
+                                <LineBreak />
+                                <Run Text="• Svaki novi fajl se ponovo učita i provjeri prije snimanja; ako nešto ne valja, original ostaje." />
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Self-test" FontWeight="SemiBold" />
+                            <TextBlock Text="Napravi testne GTA fajlove sa poznatim problemima, optimizuj ih i provjeri rezultat. Pokreni nakon svakog builda." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,10" />
+                            <Button Content="Pokreni self-test" HorizontalAlignment="Left" Click="SelfTest_Click" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,16,0,0"
+                               Text="Koristi CodeWalker.Core (dexyfex, MIT) za čitanje/pisanje GTA formata. Opcionalno texconv.exe (Microsoft DirectXTex, MIT). Uvijek testiraj u igri prije puštanja na live server." />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
