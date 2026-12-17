@@ -147,23 +147,4 @@ Opcije za greške/mapu: `--no-validate --no-heatmap`.
 - Testirano na sintetičkim GTA fajlovima napravljenim kroz CodeWalker (self-test). **Prije puštanja na live
   server uvijek probaj par optimizovanih asseta u igri** (vozilo izbliza i izdaleka, MLO iznutra).
 
-## GitHub release (za autora)
-- Svaki push na `main` GitHub sam builda program na Windowsu i pokrene self-test (tab **Actions**, zelena kvačica = OK).
-- Novi release: na GitHubu **Releases → Draft a new release → tag `v1.0.1` → Publish**. Za par minuta se
-  `AjdinOptimizer-v1.0.1-win-x64.zip` sam zakači na taj release.
-- Ručno: `make_release.bat` napravi `AjdinOptimizer-win-x64.zip`, koji prevučeš na release.
 
-## Licenca
-MIT – vidi `LICENSE`. Korištene biblioteke: `THIRD_PARTY_NOTICES.md`.
-Projekat nije povezan sa Rockstar Games, Take-Two ni Cfx.re i ne sadrži fajlove iz igre.
-
-## Struktura
-```
-AjdinOptimizer.sln
-src/AjdinOptimizer.Core    engine: teksture, BC enkoder, QEM simplifikator, LOD, mape, Lua, greške (odjeća/noge, auta), mapa opterećenja, prije/poslije, izvještaj, self-test
-src/AjdinOptimizer.Cli     ajdinopt.exe (komandna linija)
-src/AjdinOptimizer.App     WPF aplikacija (tamni "Studio" UI, drag & drop)
-external/CodeWalker.Core   CodeWalker (dexyfex) – čitanje/pisanje GTA formata, licenca u CODEWALKER_LICENSE.txt
-tools/                     texconv.exe (get_texconv.bat)
-.github/workflows          automatski build, self-test i release na GitHubu
-```
